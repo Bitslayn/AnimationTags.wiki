@@ -1,37 +1,145 @@
+<!-- REGION AnimationTagsAPI -->
+
 # AnimationTagsAPI
+
+> [!IMPORTANT]
+> This wiki expects that you read everything thoroughly. There's a high chance that what you're looking for is already documented in the wiki.
+
+> [!WARNING]
+> This library requires that it be required in every script that uses its functions.
+
+<details><summary><strong>Assigning Tags</strong></summary><br/>
+
+Animations can be given tags by this API, which allows you to see if any animations with that tag are playing, and play/pause/stop all animations of a given tag.
+
+To begin, we first need to assign tags to the animations.
+
+```lua
+require("AnimationTags") -- Require is needed before using any of this API's custom functions
+
+animations.model.swing:addTags("Arms", "Right Arm")
+animations.model.place:addTags("Arms", "Right Arm")
+animations.model.punch:addTags("Arms", "Right Arm")
+```
+
+Animation tags can be managed by adding onto and removing the tags. Tags are global meaning all scripts can see and manage all tags an animation is given.
+
+```lua
+animations.model.punch:removeTags("Right Arm"):addTags("Left Arm")
+```
+
+The resulting tags for the example's animation would be Arms and Left Arm
+
+</details>
+<details><summary><strong>Using Tags</strong></summary><br/>
+
+Tags themselves are objects which store all animations with the tag. This is how you'll check if any animations are playing and manage animations with that tag.
+
+It is recommended to run `animations:getTags()` right before you use it in a loop. If you're trying to check multiple tags, you can store the return of this function in a variable.
+
+```lua
+local tags = animations:getTags()
+tags.Arms:stop() -- Stops all animations with the Arms tag
+```
+
+```lua
+function events.tick()
+  local tags = animations:getTags()
+  if tags.Arms:isPlaying() then
+    sounds:playSound("minecraft:block.note_block.bit", player:getPos())
+  end
+  if tags["Right Arm"]:isPlaying() then
+    printTable(tags["Right Arm"]:getPlaying()) -- Print a table containing the currently playing animations with the Right Arm tag
+  end
+end
+```
+
+</details>
+
+<!-- REGION AnimationAPI -->
 
 ## AnimationAPI
 
-The function below runs on the `animations` global
+Figura's internal AnimationAPI class. AnimationTagsAPI adds new functions to it.
 
-### `getTags()`
+This class is accessed using the `animations` global.
 
-Returns all animation tags
+```lua
+animations
+```
+
+<!-- REGION getTags -->
+
+<details><summary><strong>getTags()</strong></summary><br/>
+
+Not to be confused with [Animation](#animation) getTags.
+
+Returns all animation tags.
+
+Tags can be indexed to access the tag object. Indexing a tag object in a loop or with a print results in a table with just animations associated with that tag.
+
+```lua
+local tags = animations:getTags()
+printTable(tags.exampleTag) -- Table of animations
+```
+
+Running a method on the tag does so for all animations with the tag.
+
+```lua
+local tags = animations:getTags()
+tags.exampleTag:play()
+```
+
+<details><summary><strong>Annotations</strong></summary><br/>
+
+```lua
+getTags()
+```
 
 **Returns:**
 
 | Type                            | Description                        |
 | ------------------------------- | ---------------------------------- |
-| [AnimationTag](#animationtag)[] | A list of all tags (their objects) |
+| [AnimationTag[]](#animationtag) | A list of all tags (their objects) |
 
-```lua
-local tags = animations:getTags()
-print(tags)
-
-local exampleTag = tags.exampleTag -- Indexing tags gives you the tag object
-print(exampleTag) -- Printing the tag prints a table of all animations with that tag
-exampleTag:play() -- Running a method on the tag does so for all animations with the tag
-```
+</details>
 
 ---
 
+</details>
+
+<!-- ENDREGION -->
+
+<!-- ENDREGION -->
+<!-- REGION Animation -->
+
 ## Animation
 
-All functions in this category run on the animation itself.
+Figura's internal Animation class. AnimationTagsAPI adds new functions to it.
 
-### `getTags()`
+This class is accessed by indexing an animation.
+
+```lua
+animations.models.exampleAnimation
+```
+
+<!-- REGION getTags -->
+
+<details><summary><strong>getTags()</strong></summary><br/>
+
+Not to be confused with [AnimationAPI](#animationapi) getTags.
 
 Returns a table listing this animation's tags
+
+```lua
+printTable(animations.models.exampleAnimation:getTags()) -- Table of tag strings
+```
+
+<details><summary><strong>Annotations</strong></summary><br/>
+
+```lua
+getTags()
+```
 
 **Returns:**
 
@@ -39,75 +147,119 @@ Returns a table listing this animation's tags
 | ----- | ------------------------------- |
 | table | A list of this animation's tags |
 
-```lua
-local walkingTags = animations.model.walking:getTags()
-print(walkingTags)
-```
+</details>
 
 ---
 
-### `addTags()`
+</details>
+
+<!-- ENDREGION -->
+<!-- REGION addTags -->
+
+<details><summary><strong>addTags()</strong></summary><br/>
 
 Adds tags to this animation, which can be used to determine which tags have an animation playing
 
 Any single animation can be assigned to several tags
 
+```lua
+animations.models.exampleAnimation:addTags("Example", "Player Animations")
+```
+
+<details><summary><strong>Annotations</strong></summary><br/>
+
+```lua
+addTags(...)
+```
+
 **Parameters:**
 
 $\color{#FF0000}{*}$ required
 
-| Name | Type      | Description |
-| ---- | --------- | ----------- |
-| tags | string... | -           |
+| Name | Type      | Description | Default |
+| ---- | --------- | ----------- | ------- |
+| tags | string... | -           | -       |
 
 **Returns:**
 
-| Type      | Description               |
-| --------- | ------------------------- |
-| Animation | Returns self for chaining |
+| Type                    | Description               |
+| ----------------------- | ------------------------- |
+| [Animation](#animation) | Returns self for chaining |
 
-```lua
-animations.model.walking:addTags("Legs", "Walking", "Lower")
-```
+</details>
 
 ---
 
-### `removeTags()`
+</details>
+
+<!-- ENDREGION -->
+<!-- REGION removeTags -->
+
+<details><summary><strong>removeTags()</strong></summary><br/>
 
 Removes tags from this animation
 
+```lua
+animations.models.exampleAnimation:removeTags("Example", "Player Animations")
+```
+
+<details><summary><strong>Annotations</strong></summary><br/>
+
+```lua
+removeTags(...)
+```
+
 **Parameters:**
 
 $\color{#FF0000}{*}$ required
 
-| Name | Type      | Description |
-| ---- | --------- | ----------- |
-| tags | string... | -           |
+| Name | Type      | Description | Default |
+| ---- | --------- | ----------- | ------- |
+| tags | string... | -           | -       |
 
 **Returns:**
 
-| Type      | Description               |
-| --------- | ------------------------- |
-| Animation | Returns self for chaining |
+| Type                    | Description               |
+| ----------------------- | ------------------------- |
+| [Animation](#animation) | Returns self for chaining |
 
-```lua
-animations.model.walking:removeTags("Legs", "Walking", "Lower")
-```
+</details>
 
 ---
 
+</details>
+
+<!-- ENDREGION -->
+
+<!-- ENDREGION -->
+<!-- REGION AnimationTag -->
+
 ## AnimationTag
 
-All functions below run on tag objects themselves. All examples assume the following `exampleTag` variable has been defined.
+Class added by AnimationTagsAPI.
+
+This class is accessed by indexing animation tags by running `animations:getTags()` after assigning an animation to a tag
+
+```lua
+animations:getTags().exampleTag
+```
+
+<!-- REGION isPlaying -->
+
+<details><summary><strong>isPlaying()</strong></summary><br/>
+
+Get if any animation with this tag is playing
 
 ```lua
 local tags = animations:getTags()
-local exampleTag = tags.exampleTag
+print(tags.exampleTag:isPlaying())
 ```
 
-### `isPlaying()`
+<details><summary><strong>Annotations</strong></summary><br/>
 
-Get if any animation with this tag is playing
+```lua
+isPlaying()
+```
 
 **Returns:**
 
@@ -115,55 +267,97 @@ Get if any animation with this tag is playing
 | ------- | ----------- |
 | boolean | -           |
 
-```lua
-print(exampleTag:isPlaying())
-```
+</details>
 
 ---
 
-### `getPlaying()`
+</details>
+
+<!-- ENDREGION -->
+<!-- REGION getPlaying -->
+
+<details><summary><strong>getPlaying()</strong></summary><br/>
 
 Returns the animations with this tag that are currently playing
 
-**Returns:**
+```lua
+local tags = animations:getTags()
+printTable(tags.exampleTag:getPlaying())
+```
 
-| Type        | Description |
-| ----------- | ----------- |
-| Animation[] | -           |
+<details><summary><strong>Annotations</strong></summary><br/>
 
 ```lua
-print(exampleTag:getPlaying())
+getPlaying()
 ```
+
+**Returns:**
+
+| Type                      | Description |
+| ------------------------- | ----------- |
+| [Animation[]](#animation) | -           |
+
+</details>
 
 ---
 
-### `play()`
+</details>
+
+<!-- ENDREGION -->
+<!-- REGION play -->
+
+<details><summary><strong>play()</strong></summary><br/>
 
 Starts or resumes all animations with this tag
 
+```lua
+local tags = animations:getTags()
+tags.exampleTag:play()
+```
+
+<details><summary><strong>Annotations</strong></summary><br/>
+
+```lua
+play()
+```
+
 **Returns:**
 
 | Type                          | Description               |
 | ----------------------------- | ------------------------- |
 | [AnimationTag](#animationtag) | Returns self for chaining |
 
-```lua
-exampleTag:play()
-```
+</details>
 
 ---
 
-### `playing()`
+</details>
+
+<!-- ENDREGION -->
+<!-- REGION playing -->
+
+<details><summary><strong>playing()</strong></summary><br/>
 
 Sets the playing state of all animations with this tag. Argument defaults to false
+
+```lua
+local tags = animations:getTags()
+tags.exampleTag:playing(true)
+```
+
+<details><summary><strong>Annotations</strong></summary><br/>
+
+```lua
+playing(state)
+```
 
 **Parameters:**
 
 $\color{#FF0000}{*}$ required
 
-| Name  | Type    | Description |
-| ----- | ------- | ----------- |
-| state | boolean | -           |
+| Name  | Type    | Description | Default |
+| ----- | ------- | ----------- | ------- |
+| state | boolean | -           | false   |
 
 **Returns:**
 
@@ -171,23 +365,37 @@ $\color{#FF0000}{*}$ required
 | ----------------------------- | ------------------------- |
 | [AnimationTag](#animationtag) | Returns self for chaining |
 
-```lua
-exampleTag:playing(true)
-```
+</details>
 
 ---
 
-### `setPlaying()`
+</details>
+
+<!-- ENDREGION -->
+<!-- REGION setPlaying -->
+
+<details><summary><strong>setPlaying()</strong></summary><br/>
 
 Sets the playing state of all animations with this tag. Argument defaults to false
+
+```lua
+local tags = animations:getTags()
+tags.exampleTag:setPlaying(true)
+```
+
+<details><summary><strong>Annotations</strong></summary><br/>
+
+```lua
+setPlaying(state)
+```
 
 **Parameters:**
 
 $\color{#FF0000}{*}$ required
 
-| Name  | Type    | Description |
-| ----- | ------- | ----------- |
-| state | boolean | -           |
+| Name  | Type    | Description | Default |
+| ----- | ------- | ----------- | ------- |
+| state | boolean | -           | false   |
 
 **Returns:**
 
@@ -195,47 +403,89 @@ $\color{#FF0000}{*}$ required
 | ----------------------------- | ------------------------- |
 | [AnimationTag](#animationtag) | Returns self for chaining |
 
-```lua
-exampleTag:setPlaying(true)
-```
+</details>
 
 ---
 
-### `pause()`
+</details>
+
+<!-- ENDREGION -->
+<!-- REGION pause -->
+
+<details><summary><strong>pause()</strong></summary><br/>
 
 Pauses all animations with this tag
 
+```lua
+local tags = animations:getTags()
+tags.exampleTag:pause()
+```
+
+<details><summary><strong>Annotations</strong></summary><br/>
+
+```lua
+pause()
+```
+
 **Returns:**
 
 | Type                          | Description               |
 | ----------------------------- | ------------------------- |
 | [AnimationTag](#animationtag) | Returns self for chaining |
 
-```lua
-exampleTag:pause()
-```
+</details>
 
 ---
 
-### `stop()`
+</details>
+
+<!-- ENDREGION -->
+<!-- REGION stop -->
+
+<details><summary><strong>stop()</strong></summary><br/>
 
 Stops all animations with this tag
 
+```lua
+local tags = animations:getTags()
+tags.exampleTag:stop()
+```
+
+<details><summary><strong>Annotations</strong></summary><br/>
+
+```lua
+stop()
+```
+
 **Returns:**
 
 | Type                          | Description               |
 | ----------------------------- | ------------------------- |
 | [AnimationTag](#animationtag) | Returns self for chaining |
 
-```lua
-exampleTag:stop()
-```
+</details>
 
 ---
 
-### `restart()`
+</details>
+
+<!-- ENDREGION -->
+<!-- REGION restart -->
+
+<details><summary><strong>restart()</strong></summary><br/>
 
 Restarts all animations with this tag from the beginning, even if it was currently paused or playing
+
+```lua
+local tags = animations:getTags()
+tags.exampleTag:restart()
+```
+
+<details><summary><strong>Annotations</strong></summary><br/>
+
+```lua
+restart()
+```
 
 **Returns:**
 
@@ -243,6 +493,14 @@ Restarts all animations with this tag from the beginning, even if it was current
 | ----------------------------- | ------------------------- |
 | [AnimationTag](#animationtag) | Returns self for chaining |
 
-```lua
-exampleTag:restart()
-```
+</details>
+
+---
+
+</details>
+
+<!-- ENDREGION -->
+
+<!-- ENDREGION -->
+
+<!-- ENDREGION -->
