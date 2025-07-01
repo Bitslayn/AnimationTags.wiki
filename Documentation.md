@@ -8,7 +8,7 @@
 > [!WARNING]
 > This library requires that it be required in every script that uses its functions.
 
-<details><summary><strong>Assigning Tags</strong></summary><br/>
+<details><summary><strong>Guide: Assigning Tags</strong></summary><br/>
 
 Animations can be given tags by this API, which allows you to see if any animations with that tag are playing, and play/pause/stop all animations of a given tag.
 
@@ -31,7 +31,7 @@ animations.model.punch:removeTags("Right Arm"):addTags("Left Arm")
 The resulting tags for the example's animation would be Arms and Left Arm
 
 </details>
-<details><summary><strong>Using Tags</strong></summary><br/>
+<details><summary><strong>Guide: Using Tags</strong></summary><br/>
 
 Tags themselves are objects which store all animations with the tag. This is how you'll check if any animations are playing and manage animations with that tag.
 
