@@ -124,7 +124,7 @@ Figura's internal Animation objects. AnimationTagsAPI adds new functions to them
 This is accessed by indexing an animation.
 
 ```lua
-animations.models.exampleAnimation
+animations.model.exampleAnimation
 ```
 
 <!-- REGION getTags -->
@@ -136,7 +136,7 @@ Not to be confused with [AnimationAPI](#animationapi) getTags.
 Returns a table listing this animation's tags
 
 ```lua
-printTable(animations.models.exampleAnimation:getTags()) -- Table of tag strings
+printTable(animations.model.exampleAnimation:getTags()) -- Table of tag strings
 ```
 
 <details><summary><strong>Annotations</strong></summary><br/>
@@ -167,7 +167,7 @@ Adds tags to this animation, which can be used to determine which tags have an a
 Any single animation can be assigned to several tags
 
 ```lua
-animations.models.exampleAnimation:addTags("Example", "Player Animations")
+animations.model.exampleAnimation:addTags("Example", "Player Animations")
 ```
 
 <details><summary><strong>Annotations</strong></summary><br/>
@@ -204,7 +204,7 @@ $\color{#FF0000}{*}$ required
 Removes tags from this animation
 
 ```lua
-animations.models.exampleAnimation:removeTags("Example", "Player Animations")
+animations.model.exampleAnimation:removeTags("Example", "Player Animations")
 ```
 
 <details><summary><strong>Annotations</strong></summary><br/>
@@ -242,7 +242,7 @@ $\color{#FF0000}{*}$ required
 
 Object added by AnimationTagsAPI.
 
-This is accessed by indexing animation tags by running `animations:getTags()` after assigning that tag to an animation with `animations.models.exampleAnimation:setTags()`
+This is accessed by indexing animation tags by running `animations:getTags()` after assigning that tag to an animation with `animations.model.exampleAnimation:setTags()`
 
 ```lua
 animations:getTags().exampleTag
