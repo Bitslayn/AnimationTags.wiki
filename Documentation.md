@@ -66,7 +66,7 @@ end
 
 Figura's internal AnimationAPI class. AnimationTagsAPI adds new functions to it.
 
-This class is accessed using the `animations` global.
+This is accessed using the `animations` global.
 
 ```lua
 animations
@@ -119,9 +119,9 @@ getTags()
 
 ## Animation
 
-Figura's internal Animation class. AnimationTagsAPI adds new functions to it.
+Figura's internal Animation objects. AnimationTagsAPI adds new functions to them.
 
-This class is accessed by indexing an animation.
+This is accessed by indexing an animation.
 
 ```lua
 animations.models.exampleAnimation
@@ -240,9 +240,9 @@ $\color{#FF0000}{*}$ required
 
 ## AnimationTag
 
-Class added by AnimationTagsAPI.
+Object added by AnimationTagsAPI.
 
-This class is accessed by indexing animation tags by running `animations:getTags()` after assigning an animation to a tag
+This is accessed by indexing animation tags by running `animations:getTags()` after assigning that tag to an animation with `animations.models.exampleAnimation:setTags()`
 
 ```lua
 animations:getTags().exampleTag
