@@ -30,6 +30,8 @@ animations.model.punch:removeTags("Right Arm"):addTags("Left Arm")
 
 The resulting tags for the example's animation would be Arms and Left Arm
 
+---
+
 </details>
 <details><summary><strong>Guide: Using Tags</strong></summary><br/>
 
@@ -53,6 +55,8 @@ function events.tick()
   end
 end
 ```
+
+---
 
 </details>
 
