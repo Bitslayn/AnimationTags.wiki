@@ -69,7 +69,7 @@ Figura's internal AnimationAPI class. AnimationTagsAPI adds new functions to it.
 This is accessed using the `animations` global.
 
 ```lua
-animations
+animations:getTags()
 ```
 
 <!-- REGION getTags -->
@@ -124,7 +124,7 @@ Figura's internal Animation objects. AnimationTagsAPI adds new functions to them
 This is accessed by indexing an animation.
 
 ```lua
-animations.model.exampleAnimation
+animations.model.exampleAnimation:addTags()
 ```
 
 <!-- REGION getTags -->
@@ -245,7 +245,7 @@ Object added by AnimationTagsAPI.
 This is accessed by indexing animation tags by running `animations:getTags()` after assigning that tag to an animation with `animations.model.exampleAnimation:setTags()`
 
 ```lua
-animations:getTags().exampleTag
+animations:getTags().exampleTag:stop()
 ```
 
 <!-- REGION isPlaying -->
