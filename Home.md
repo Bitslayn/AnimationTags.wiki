@@ -7,6 +7,9 @@
 
 > [!WARNING]
 > This library requires that it be required in every script that uses its functions.
+> ```lua
+> require("AnimationTags")
+> ```
 
 <details><summary><strong>Guide: Assigning Tags</strong></summary><br/>
 
